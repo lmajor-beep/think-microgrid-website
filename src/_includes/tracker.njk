@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<section class="tracker-page">
+  <div class="tracker-frame"><iframe src="{{ site.tracker }}" title="Microgrid Policy Tracker" loading="lazy"></iframe></div>
+  <a class="tracker-small" href="{{ site.tracker }}">{% include "map.njk" %}<span class="map-note"><strong>Open the tracker</strong></span></a>
+  <div class="wrap"><div class="prose">{{ content | safe }}</div></div>
+</section>

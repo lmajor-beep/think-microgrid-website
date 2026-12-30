@@ -1,0 +1,19 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<div class="wrap page-body">
+  <aside class="side"><nav aria-label="About"><p>About</p><ul><li><a href="/about-us/" aria-current="page">Mission and team</a></li><li><a href="/members/">Members</a></li><li><a href="/contact-us/">Contact</a></li></ul></nav></aside>
+  <article class="prose">{{ content | safe }}</article>
+</div>
+<section class="white" id="team"><div class="wrap">
+  <h2>Our team</h2>
+  <div class="team">
+  {%- for p in collections.team %}
+    <article class="person">
+      <img src="{{ p.data.photo }}" alt="{{ p.data.name }}" width="240" height="240" loading="lazy">
+      <div><h3>{{ p.data.name }}</h3><p class="role">{{ p.data.role }}</p>{{ p.content | safe }}</div>
+    </article>
+  {%- endfor %}
+  </div>
+</div></section>

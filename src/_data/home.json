@@ -1,0 +1,33 @@
+{
+  "banner": {
+    "show": false,
+    "text": "",
+    "link": "",
+    "link_label": "Read more"
+  },
+  "heading": "The unified voice for the microgrid industry",
+  "intro": "We give policymakers the resources they need to understand how microgrids work, what role they can play, and how regulatory reform can remove the barriers that exist today.",
+  "features": [],
+  "crossroads": {
+    "heading": "Grid Crossroads: Toward a new narrative for on-site decentralized power",
+    "text": "There is no organized campaign making the case that distributed energy creates a grid that is safer, cleaner, more affordable and more resilient for all customers. This Think Microgrid initiative, beginning with a private roundtable in 2027, will bring together the voices that want to be part of one.",
+    "button": "Visit Grid Crossroads",
+    "link": "https://crossroads.thinkmicrogrid.org"
+  },
+  "why": {
+    "heading": "Why microgrids",
+    "text": "Microgrids are the energy technology for our times, unique in their ability to meet pressing challenges posed by climate change. Microgrids immediately protect society from energy disruptions wrought by climate disasters. They foster clean energy to avoid even greater weather extremes in the decades to come. And they do all of this in an equitable fashion, making clean energy, and the economic prosperity it can bring, available to all communities.",
+    "image": "/images/montgomery-county-microgrid.jpg",
+    "image_alt": "Aerial view of an office building beside a lake, with rows of solar canopies over its parking lots",
+    "image_caption": "Public Safety Headquarters microgrid, Montgomery County, Maryland",
+    "image_credit": "Montgomery County, Md., Office of Energy and Sustainability"
+  },
+  "about": {
+    "heading": "Why Think Microgrid",
+    "text": "Because time is of the essence in bringing greater resilience to the electric grid, a coalition of leading energy and technology companies formed Think Microgrid in 2021 to address the inherent barriers to microgrids embedded in legacy regulatory policy."
+  },
+  "join": {
+    "heading": "Join Think Microgrid",
+    "text": "We are engaging with policymakers to ensure that microgrids are well understood and that the policies surrounding them bring their unique benefits to states and federal agencies. We would love to have you join us and explore how we can work together."
+  }
+}

@@ -1,0 +1,16 @@
+[
+  { "label": "About", "section": "about", "children": [
+    { "label": "Mission and team", "url": "/about-us/" },
+    { "label": "Members", "url": "/members/" },
+    { "label": "Contact", "url": "/contact-us/" } ] },
+  { "label": "Microgrids 101", "section": "101", "children": [
+    { "label": "Benefits", "url": "/benefits/" },
+    { "label": "Applications", "url": "/applications/" },
+    { "label": "Types", "url": "/microgrid-types/" } ] },
+  { "label": "Policy", "section": "policy", "children": [
+    { "label": "Policy issues", "url": "/policy-issues/" },
+    { "label": "Publications", "url": "/publications/" },
+    { "label": "Policy Tracker", "url": "/policy-tracker/", "strong": true },
+    { "label": "Grid Crossroads", "url": "https://crossroads.thinkmicrogrid.org", "strong": true } ] },
+  { "label": "Press", "url": "/press/" }
+]

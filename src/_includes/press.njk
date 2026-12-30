@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<section class="white"><div class="wrap press-page">
+  <div>
+    <h2>Think Microgrid in the news</h2>
+    {% set items = collections.press %}{% set full = true %}{% include "press-list.njk" %}
+  </div>
+  <aside>
+    <h2>Media kit</h2>
+    <a href="{{ site.mediaKit }}"><img class="cover" src="/images/media-kit.jpg" alt="Cover of the Think Microgrid media kit" width="560" height="725"></a>
+    {{ content | safe }}
+    <p><a class="btn dark" href="{{ site.mediaKit }}">Download the media kit</a></p>
+    <h2>Press inquiries</h2>
+    {% for p in collections.team %}{% if p.data.phone %}<p><strong>{{ p.data.name }}</strong><br>{{ p.data.role }}<br><a href="mailto:{{ p.data.email }}">{{ p.data.email }}</a><br>{{ p.data.phone }}</p>{% endif %}{% endfor %}
+  </aside>
+</div></section>

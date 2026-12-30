@@ -1,0 +1,17 @@
+{
+  "name": "thinkmicrogrid-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "markdown-it": "^15.3.0"
+  }
+}

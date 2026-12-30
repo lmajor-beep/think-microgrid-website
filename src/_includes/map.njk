@@ -1,0 +1,3 @@
+<svg viewBox="0 0 975 610" aria-hidden="true" focusable="false">
+{%- for s in usmap %}<path d="{{ s.d }}"{% if s.abbr in tracker.states %} class="on"{% endif %}><title>{{ s.name }}</title></path>{% endfor -%}
+</svg>

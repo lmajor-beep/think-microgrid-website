@@ -1,0 +1,17 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<section class="white"><div class="wrap">
+  <div class="contacts">
+  {%- for p in collections.team %}{% if p.data.email %}
+    <div class="contact">
+      <img src="{{ p.data.photo }}" alt="{{ p.data.name }}" width="240" height="240">
+      <div><h2>{{ p.data.name }}</h2><p class="role">{{ p.data.role }}</p>
+      <p>{% if p.data.email %}<a href="mailto:{{ p.data.email }}">{{ p.data.email }}</a><br>{% endif %}{% if p.data.phone %}<a href="tel:+1{{ p.data.phone | replace('-', '') }}">{{ p.data.phone }}</a>{% endif %}</p></div>
+    </div>
+  {%- endif %}{% endfor %}
+  </div>
+  <div class="prose">{{ content | safe }}</div>
+  <p class="actions"><a class="btn dark" href="/join/">Join Think Microgrid</a> <a class="btn line" href="/press/">Press inquiries</a></p>
+</div></section>

@@ -1,0 +1,23 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<section class="white"><div class="wrap join-page">
+  <article class="prose"><p class="big">Here are just a few of the benefits we offer our members.</p>{{ content | safe }}
+    <p>See <a href="/members/">who has already joined</a>.</p></article>
+  <form class="panel" name="membership" method="post" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+    <h2>Learn more about joining</h2>
+    <input type="hidden" name="form-name" value="membership">
+    <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave this blank"></div>
+    <div class="field"><label for="j-name">Name</label><input id="j-name" name="name" autocomplete="name" required></div>
+    <div class="field"><label for="j-org">Organization</label><input id="j-org" name="organization" autocomplete="organization" required></div>
+    <div class="field"><label for="j-email">Email</label><input id="j-email" type="email" name="email" autocomplete="email" required></div>
+    <div class="field"><label for="j-phone">Mobile (optional)</label><input id="j-phone" type="tel" name="mobile" autocomplete="tel"></div>
+    <fieldset><legend>Interest</legend>
+      <label><input type="checkbox" name="interest" value="Financial support"> Our organization is interested in financially supporting Think Microgrid</label>
+      <label><input type="checkbox" name="interest" value="Partnership"> Our organization would like to explore a partnership with Think Microgrid</label>
+      <label><input type="checkbox" name="interest" value="Stay informed"> I’d like to be kept informed on Think Microgrid’s activities and efforts</label>
+    </fieldset>
+    <button class="btn dark" type="submit">Send</button>
+  </form>
+</div></section>

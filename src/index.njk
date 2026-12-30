@@ -1,0 +1,71 @@
+---
+layout: base.njk
+---
+<section class="hero"><div class="wrap">
+  <div class="hero-text">
+    <h1>{{ home.heading }}</h1>
+    <p class="lede">{{ home.intro }}</p>
+    <p class="actions"><a class="btn dark" href="/join/">Join Think Microgrid</a> <a class="btn line" href="/about-us/">About us</a></p>
+  </div>
+  <a class="hero-map" href="/policy-tracker/">
+    {% include "map.njk" %}
+    <span class="map-note"><strong>Open the Microgrid Policy Tracker</strong> <span>{{ tracker.updates }} updates across {% if 'DC' in tracker.states %}{{ tracker.states.length - 1 }} states and DC{% else %}{{ tracker.states.length }} states{% endif %}, as of {{ tracker.asOf }}</span></span>
+  </a>
+</div></section>
+
+<section class="crossroads"><div class="wrap">
+  <div>
+    <h2>{{ home.crossroads.heading | nobreak | safe }}</h2>
+    <p>{{ home.crossroads.text }}</p>
+    <p class="actions"><a class="btn gold" href="{{ home.crossroads.link }}">{{ home.crossroads.button }}</a></p>
+  </div>
+  <svg class="ring" viewBox="0 0 560 560" aria-hidden="true" focusable="false"><circle cx="280" cy="280" r="185"/>
+  {%- for a in [0,36,72,108,144,180,216,252,288,324] %}<path d="M -11 -15.49 L -11 15.49 A 19 19 0 1 0 -11 -15.49 Z" transform="rotate({{ a }} 280 280) translate(280 65) rotate(-90)"/>{% endfor -%}
+  </svg>
+</div></section>
+
+{% for f in home.features %}
+<section class="white feature"><div class="wrap split">
+  {% if f.image %}<img src="{{ f.image }}" alt="{{ f.image_alt }}" loading="lazy">{% endif %}
+  <div><h2>{{ f.heading }}</h2>{{ f.text | md | safe }}{% if f.link %}<p><a class="btn dark" href="{{ f.link }}">{{ f.button or "Read more" }}</a></p>{% endif %}</div>
+</div></section>
+{% endfor %}
+
+<section class="white"><div class="wrap split">
+  <figure><img src="{{ home.why.image }}" alt="{{ home.why.image_alt }}" width="800" height="600" loading="lazy">{% if home.why.image_caption or home.why.image_credit %}<figcaption>{{ home.why.image_caption }}{% if home.why.image_caption and home.why.image_credit %}. {% endif %}{% if home.why.image_credit %}Photo: {{ home.why.image_credit }}{% endif %}</figcaption>{% endif %}</figure>
+  <div>
+    <h2>{{ home.why.heading }}</h2>
+    <p>{{ home.why.text }}</p>
+    <ul class="paths">
+      <li><a href="/benefits/"><strong>Benefits</strong> <span>What a microgrid does for reliability, cost and the grid</span></a></li>
+      <li><a href="/applications/"><strong>Applications</strong> <span>Hospitals, schools, ports, military bases and more</span></a></li>
+      <li><a href="/microgrid-types/"><strong>Types</strong> <span>From nanogrids to utility microgrids</span></a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="about-band"><div class="wrap">
+  <div class="about-text"><h2>{{ home.about.heading }}</h2><p>{{ home.about.text }}</p><p><a class="btn line" href="/publications/">All publications</a></p></div>
+  {%- for p in collections.publications %}{% if p.data.show_on_home %}
+  <a class="pub" href="{{ p.data.file }}"><img class="cover" src="{{ p.data.image }}" alt="" loading="lazy"><strong>{{ p.data.title }}</strong></a>
+  {%- endif %}{% endfor %}
+</div></section>
+
+<section class="white"><div class="wrap">
+  <div class="row-head"><h2>In the news</h2><a href="/press/">Press center</a></div>
+  <div class="latest">
+  {%- for p in collections.press %}{% if loop.index <= 3 %}
+    <a href="{{ p.data.link }}"><strong>{{ p.data.title }}</strong><span class="meta">{{ p.data.outlet }}{% if p.data.date and not p.data.hide_date %}, {{ p.data.date | monthYear }}{% endif %}</span></a>
+  {%- endif %}{% endfor %}
+  </div>
+</div></section>
+
+<section class="white members-band"><div class="wrap">
+  <div class="row-head"><h2>Our members</h2><a href="/members/">All members</a></div>
+  {% include "members-grid.njk" %}
+</div></section>
+
+<section class="join-band"><div class="wrap">
+  <h2>{{ home.join.heading }}</h2>
+  <div><p>{{ home.join.text }}</p><p class="actions"><a class="btn dark" href="/join/">See member benefits and join</a></p></div>
+</div></section>

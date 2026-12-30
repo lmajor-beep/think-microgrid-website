@@ -1,0 +1,12 @@
+<ol class="press">
+{%- for p in items %}
+  <li>
+    {% if p.data.image %}<a class="thumb" href="{{ p.data.link }}" tabindex="-1" aria-hidden="true"><img src="{{ p.data.image }}" alt="" loading="lazy"></a>{% else %}<span></span>{% endif %}
+    <div>
+      <h3><a href="{{ p.data.link }}">{{ p.data.title }}</a></h3>
+      <p class="meta">{{ p.data.outlet }}{% if p.data.date and not p.data.hide_date %}, {{ p.data.date | monthYear }}{% endif %}</p>
+      {% if full and p.data.summary %}<p>{{ p.data.summary }}</p>{% endif %}
+    </div>
+  </li>
+{%- endfor %}
+</ol>

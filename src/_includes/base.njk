@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ intro or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ intro or site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/images/tm-logo.png">
+<meta name="theme-color" content="#e6e1c9">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/css/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if home.banner.show and home.banner.text %}
+<div class="banner"><p>{{ home.banner.text }}{% if home.banner.link %} <a href="{{ home.banner.link }}">{{ home.banner.link_label or "Read more" }}</a>{% endif %}</p></div>
+{% endif %}
+<header class="site-head">
+  <a class="logo" href="/"><img src="/images/tm-logo.png" alt="Think Microgrid home" width="640" height="263"></a>
+  <div class="head-small"><a class="btn dark" href="/join/">Join</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
+  <nav id="nav" class="nav" aria-label="Main">
+    <ul>
+    {%- for item in nav %}
+      {%- if item.children %}
+      <li class="has-sub">
+        <button type="button" aria-expanded="false"{% if section == item.section %} class="here"{% endif %}>{{ item.label }}</button>
+        <ul>{% for c in item.children %}<li{% if c.strong %} class="strong"{% endif %}><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor %}</ul>
+      </li>
+      {%- else %}
+      <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+      {%- endif %}
+    {%- endfor %}
+    </ul>
+    <div class="nav-actions">
+      <a class="btn line" href="/newsletter/">Newsletter</a>
+      <a class="btn dark" href="/join/">Join</a>
+    </div>
+  </nav>
+</header>
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    {% if page.url != "/newsletter/" %}<div class="foot-news">
+      <div>
+        <h2>Get the newsletter</h2>
+        <p>Sign up for monthly updates on microgrid policy developments and what Think Microgrid is working on.</p>
+      </div>
+      {% set formId = "footer" %}{% include "newsletter-form.njk" %}
+    </div>{% endif %}
+    <div class="foot-cols">
+      <div>
+        <img src="/images/tm-logo-knockout.webp" alt="Think Microgrid" width="900" height="326" loading="lazy">
+        <p><a href="{{ site.linkedin }}">LinkedIn</a></p>
+      </div>
+      {%- for item in nav %}{% if item.children %}
+      <div>
+        <h3>{{ item.label }}</h3>
+        <ul>{% for c in item.children %}<li><a href="{{ c.url }}">{{ c.label }}</a></li>{% endfor %}</ul>
+      </div>
+      {%- endif %}{% endfor %}
+      <div>
+        <h3>Get involved</h3>
+        <ul>
+          <li><a href="/join/">Join Think Microgrid</a></li>
+          <li><a href="/newsletter/">Newsletter</a></li>
+          <li><a href="/press/">Press center</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">&copy; {% year %} Think Microgrid <a href="/privacy-policy/">Privacy policy</a></p>
+  </div>
+</footer>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

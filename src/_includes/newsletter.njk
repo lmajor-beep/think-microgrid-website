@@ -1,0 +1,8 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<section class="white"><div class="wrap news-page">
+  {% set formId = "page" %}{% include "newsletter-form.njk" %}
+  <div class="prose small">{{ content | safe }}</div>
+</div></section>

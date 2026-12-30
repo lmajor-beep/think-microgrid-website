@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<div class="wrap page-body">
+  <aside class="side">
+    {%- for item in nav %}{% if item.children and section and item.section == section %}
+    <nav aria-label="{{ item.label }}"><p>{{ item.label }}</p><ul>
+      {%- for c in item.children %}<li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.label }}</a></li>{% endfor -%}
+    </ul></nav>
+    {%- endif %}{% endfor %}
+  </aside>
+  <article class="prose">
+    {% if image %}<figure><img src="{{ image }}" alt="{{ image_alt }}" width="800" height="600">{% if image_caption or image_credit %}<figcaption>{{ image_caption }}{% if image_caption and image_credit %}. {% endif %}{% if image_credit %}Photo: {{ image_credit }}{% endif %}</figcaption>{% endif %}</figure>{% endif %}
+    {{ content | safe }}
+    {% if section == "101" %}<p class="next">Want the short version? Read the <a href="/assets/docs/FINAL_Think_Microgrid_Taxonomy.pdf">Taxonomy Brief 2024</a>.</p>{% endif %}
+  </article>
+</div>

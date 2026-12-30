@@ -1,0 +1,3 @@
+<ul class="logos">
+{%- for m in collections.members %}<li><a href="{{ m.data.link }}"><img src="{{ m.data.logo }}" alt="{{ m.data.name }}" loading="lazy"></a></li>{% endfor -%}
+</ul>

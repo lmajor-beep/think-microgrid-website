@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+{% include "page-head.njk" %}
+<section class="white"><div class="wrap">
+  <ul class="pubs">
+  {%- for p in collections.publications %}
+    <li>
+      <a href="{{ p.data.file }}" tabindex="-1" aria-hidden="true"><img class="cover" src="{{ p.data.image }}" alt="" loading="lazy"></a>
+      <div><h2><a href="{{ p.data.file }}">{{ p.data.title }}</a></h2><p class="meta">{{ p.data.year }}</p><p>{{ p.data.summary }}</p></div>
+    </li>
+  {%- endfor %}
+  </ul>
+</div></section>
